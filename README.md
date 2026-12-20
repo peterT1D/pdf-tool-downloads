@@ -4,12 +4,12 @@ Desktop tools for compressing, merging and splitting PDFs, and converting images
 
 ## Downloads
 
-The current stable release is [PDF Tools Pro 1.0.2](https://github.com/peterT1D/pdf-tool-downloads/releases/tag/v1.0.2).
+The current stable release is [PDF Tools Pro 1.0.3](https://github.com/peterT1D/pdf-tool-downloads/releases/tag/v1.0.3).
 
-- [Download Windows installer](https://github.com/peterT1D/pdf-tool-downloads/releases/download/v1.0.2/PDF-Tools-Setup-1.0.2.exe)
-- [Download Linux AppImage](https://github.com/peterT1D/pdf-tool-downloads/releases/download/v1.0.2/PDF-Tools-1.0.2-Linux-x86_64.AppImage)
+- [Download Windows installer](https://github.com/peterT1D/pdf-tool-downloads/releases/download/v1.0.3/PDF-Tools-Setup-1.0.3.exe)
+- [Download Linux AppImage](https://github.com/peterT1D/pdf-tool-downloads/releases/download/v1.0.3/PDF-Tools-1.0.3-Linux-x86_64.AppImage)
 
-Version 1.0.2 refreshes the desktop interface, makes English the default for new users, and improves small-window and keyboard navigation. Existing language choices are preserved.
+Version 1.0.3 adds a visible notice after an update has been downloaded and verified, and retries automatic checks after internet connectivity failures. Installation still requires your confirmation. The refreshed interface, ten languages and saved preferences are retained.
 
 Checksums, signed updater metadata, dependency notices and platform requirements are included on the release page. Older 1.x copies with the updater can discover this stable release and verify its packages before installation. Windows installers are not Authenticode-signed; Windows may display an unknown-publisher or SmartScreen warning. The updater signature does not establish a Windows publisher identity.
 
