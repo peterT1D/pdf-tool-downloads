@@ -11,7 +11,7 @@ on:
       tag:
         description: Release tag with matching release-notes/TAG.md
         required: true
-        default: v1.0.1
+        default: v1.0.2
         type: string
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
       - name: Create or refresh an unpublished draft
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.tag || 'v1.0.1' }}
+          RELEASE_TAG: ${{ inputs.tag || 'v1.0.2' }}
         run: |
           python3 - <<'PY'
           import base64

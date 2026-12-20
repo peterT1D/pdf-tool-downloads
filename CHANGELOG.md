@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2 — 2026-12-20
+
+- Modernized desktop UI with teal accents, rounded controls and document/preview/export cards.
+- Application icon in the header and consistent licensing dialog styling.
+- English by default for new users; other languages alphabetical, with saved choices preserved.
+- Responsive file toolbars, scrolling workspaces and keyboard access to export controls.
+- Fixed partially clipped export buttons during keyboard focus scrolling on Windows.
+- Both platform packages verified by the signed update manifest; stable 1.x updates supported.
+- Windows installers remain unsigned with Authenticode; Microsoft Store distribution is deferred.
+
 ## 1.0.1 — 2026-12-20
 
 First official stable release.
