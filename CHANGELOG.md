@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 — 2026-12-20
+
+First official stable release.
+
+- Production checkout uses pay.pdftool.eu.
+- Exact-domain validation and a CI check of the shipped configuration.
+- Signed Windows/Linux update packages for installed 1.0.0 copies.
+- Windows installation and Linux glibc requirements remain unchanged.
+
 ## 1.0.0-beta.1 — 2026-12-20
 
 First public testing prerelease for Windows x64 and Linux x86_64.
