@@ -21,6 +21,8 @@ First official stable release.
 
 ## 1.0.0-beta.1 — 2026-12-20
 
+Withdrawn on 2026-12-20. The beta release and its packages have been removed; use the latest stable release instead.
+
 First public testing prerelease for Windows x64 and Linux x86_64.
 
 - Local PDF compression, merging and splitting, and image-to-PDF conversion.
