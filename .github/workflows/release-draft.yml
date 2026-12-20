@@ -1,0 +1,109 @@
+name: Prepare release draft
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release-draft.yml
+      - release-notes/**
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag with matching release-notes/TAG.md
+        required: true
+        default: v1.0.0-beta.1
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-release-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.repository == 'peterT1D/pdf-tool-downloads'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Create or refresh an unpublished draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag || 'v1.0.0-beta.1' }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          from pathlib import Path
+          import re
+          from urllib.error import HTTPError
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+
+          repository = os.environ['GITHUB_REPOSITORY']
+          tag = os.environ['RELEASE_TAG']
+          commit = os.environ['GITHUB_SHA']
+          if repository != 'peterT1D/pdf-tool-downloads':
+              raise SystemExit('This workflow is restricted to the public downloads repository.')
+          number = r'(?:0|[1-9][0-9]*)'
+          if not re.fullmatch(rf'v{number}\.{number}\.{number}(?:-(?:alpha|beta|rc)\.[1-9][0-9]*)?', tag):
+              raise SystemExit('Use a stable tag or a numbered alpha, beta or rc tag.')
+          if not re.fullmatch('[0-9a-f]{40}', commit):
+              raise SystemExit('Invalid public repository commit.')
+
+          def api(path, method='GET', payload=None):
+              data = None if payload is None else json.dumps(payload).encode('utf-8')
+              request = Request(
+                  'https://api.github.com/repos/' + repository + '/' + path,
+                  data=data, method=method,
+                  headers={'Accept': 'application/vnd.github+json',
+                           'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                           'X-GitHub-Api-Version': '2022-11-28',
+                           'User-Agent': 'PDF-Tools-release-draft',
+                           'Content-Type': 'application/json'})
+              try:
+                  with urlopen(request, timeout=30) as response:
+                      return json.load(response)
+              except HTTPError as error:
+                  code = error.code
+                  error.close()
+                  raise SystemExit(f'GitHub API returned HTTP {code} during {method} {path}.') from None
+
+          notes = api('contents/release-notes/' + quote(tag, safe='') + '.md?ref=' + commit)
+          if notes.get('encoding') != 'base64':
+              raise SystemExit('Release notes must be a regular UTF-8 file.')
+          body = base64.b64decode(notes['content']).decode('utf-8')
+          if not body.strip() or len(body.encode('utf-8')) > 64000:
+              raise SystemExit('Release notes are empty or too large.')
+          matches = []
+          for page in range(1, 21):
+              items = api(f'releases?per_page=100&page={page}')
+              matches.extend(item for item in items if item['tag_name'] == tag)
+              if len(items) < 100:
+                  break
+          else:
+              raise SystemExit('Too many releases; review this release manually.')
+          if len(matches) > 1:
+              raise SystemExit('Multiple matching releases; review them manually.')
+          if matches and not matches[0]['draft']:
+              raise SystemExit('This release is already published; it will not be modified.')
+
+          payload = {'tag_name': tag, 'target_commitish': commit,
+                     'name': 'PDF Tools Pro ' + tag[1:], 'body': body,
+                     'draft': True, 'prerelease': '-' in tag}
+          if matches:
+              release = api('releases/' + str(matches[0]['id']), 'PATCH', payload)
+          else:
+              release = api('releases', 'POST', payload)
+          if not release['draft'] or release['prerelease'] != payload['prerelease']:
+              raise SystemExit('The response does not describe the requested unpublished draft.')
+          print('Draft prepared: ' + release['html_url'])
+          summary = Path(os.environ['GITHUB_STEP_SUMMARY'])
+          with summary.open('a', encoding='utf-8') as stream:
+              stream.write('## Release draft\n\n[' + tag + '](' + release['html_url'] + ')\n\n'
+                           'Unpublished draft. No binaries uploaded or published by this workflow.\n')
+          PY
