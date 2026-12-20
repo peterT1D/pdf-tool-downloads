@@ -4,12 +4,14 @@ Desktop tools for compressing, merging and splitting PDFs, and converting images
 
 ## Downloads
 
-The first public testing prerelease is [PDF Tools Pro 1.0.0 beta 1](https://github.com/peterT1D/pdf-tool-downloads/releases/tag/v1.0.0-beta.1).
+The current stable release is [PDF Tools Pro 1.0.2](https://github.com/peterT1D/pdf-tool-downloads/releases/tag/v1.0.2).
 
-- [Download Windows installer](https://github.com/peterT1D/pdf-tool-downloads/releases/download/v1.0.0-beta.1/PDF-Tools-Setup-1.0.0.exe)
-- [Download Linux AppImage](https://github.com/peterT1D/pdf-tool-downloads/releases/download/v1.0.0-beta.1/PDF-Tools-1.0.0-Linux-x86_64.AppImage)
+- [Download Windows installer](https://github.com/peterT1D/pdf-tool-downloads/releases/download/v1.0.2/PDF-Tools-Setup-1.0.2.exe)
+- [Download Linux AppImage](https://github.com/peterT1D/pdf-tool-downloads/releases/download/v1.0.2/PDF-Tools-1.0.2-Linux-x86_64.AppImage)
 
-Checksums, signed updater metadata, dependency notices and testing limitations are included on the release page. This is a prerelease; install it manually.
+Version 1.0.2 refreshes the desktop interface, makes English the default for new users, and improves small-window and keyboard navigation. Existing language choices are preserved.
+
+Checksums, signed updater metadata, dependency notices and platform requirements are included on the release page. Older 1.x copies with the updater can discover this stable release and verify its packages before installation. Windows installers are not Authenticode-signed; Windows may display an unknown-publisher or SmartScreen warning. The updater signature does not establish a Windows publisher identity.
 
 | Platform | Package |
 | --- | --- |
@@ -30,7 +32,7 @@ Supported image inputs: JPG/JPEG, PNG, BMP, TIFF and WebP. Convert HEIC/HEIF fir
 
 ## Languages
 
-Slovenian, English, German, French, Spanish, Italian, Portuguese, Polish, Dutch and Croatian. Instructions are included in the application.
+English (default), German, Spanish, French, Croatian, Italian, Dutch, Polish, Portuguese and Slovenian. English is first in the picker; the remaining languages are alphabetical by displayed name. Instructions are included in every supported language.
 
 ## Updates
 
