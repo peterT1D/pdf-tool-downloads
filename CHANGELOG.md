@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3 — 2026-12-20
+
+- Show a translated main-window banner after a compatible update has downloaded and passed signature/integrity checks.
+- Retry failed automatic network checks after 1/5/15/30 minutes, then resume daily checking after success.
+- Keep offline, no-update and invalid-package cases quiet; installation and restart still require confirmation.
+- Release Tk theme images on the owning thread when closing the window and clean GUI test resources before PDF worker tests.
+- Withdraw the obsolete beta release; stable 1.0.1 and 1.0.2 remain available.
+- Windows and Linux packages are covered by the signed update manifest. Windows Authenticode signing remains disabled.
+
 ## 1.0.2 — 2026-12-20
 
 - Modernized desktop UI with teal accents, rounded controls and document/preview/export cards.
