@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.0.0-beta.1 — Release preparation
+## 1.0.0-beta.1 — 2026-12-20
 
-The first public prerelease is prepared for Windows x64 and Linux x86_64.
+First public testing prerelease for Windows x64 and Linux x86_64.
 
 - Local PDF compression, merging and splitting, and image-to-PDF conversion.
 - Free features and license-activated Pro features.
